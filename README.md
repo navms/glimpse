@@ -48,6 +48,25 @@ npm run dev
 - **缩略图按需生成**：只有屏幕附近的照片/视频才会生成缩略图并缓存，不会预生成整个 100GB 库；只有第一屏的 lead 图会 eager 加载。
 - **并发可调**：`GLIMPSE_SCAN_CONCURRENCY` 默认 12；机械硬盘可以降到 4–8，SSD 可以升到 16–24。
 
+## 常驻运行（launchd）
+
+生产模式用 LaunchAgent 常驻：登录后自动启动，进程退出后自动拉起。
+
+```bash
+./scripts/install-launchd.sh
+```
+
+- 服务名：`com.navms.glimpse`
+- 状态：`launchctl print gui/$(id -u)/com.navms.glimpse`
+- 日志：`~/Library/Logs/Glimpse/out.log`、`err.log`
+- 只重启 / 改了 `.env.local` 或 plist：`./scripts/restart.sh`
+- 改完代码：`./scripts/redeploy.sh`（构建 + 重启）
+- 停止/卸载：`./scripts/uninstall-launchd.sh`
+- 安装脚本会按当前 `node` 路径生成 plist；切换 Node 版本后重跑安装。
+- LaunchAgent 需要用户登录；Mac 睡眠时服务不可用。
+- 3000 端口被它占用；开发时先卸载服务或改用其他端口。
+- 根目录仍由 `.env.local` 的 `GLIMPSE_ROOT` 决定；改完执行 `./scripts/restart.sh`。
+
 ## 说明
 
 - **日期**：默认取文件修改时间；设置 `GLIMPSE_EXIF=1` 后，JPEG 优先读取 EXIF 拍摄时间。
