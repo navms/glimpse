@@ -1,0 +1,15 @@
+node_modules
+.next
+.glimpse-cache
+.env*.local
+.DS_Store
+next-env.d.ts
+
+.impeccable/sample-media/
+.env
+.claude/settings.local.json
+tsconfig.tsbuildinfo
+.impeccable/reference/
+.impeccable/decision-payload.json
+.impeccable/surface-brief-body.md
+.impeccable/hook.cache.json

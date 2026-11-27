@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T09:42:15+08:00",
+  "title": "Design System: Glimpse",
+  "extensions": {
+    "colorMeta": {
+      "signal-red": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#E4402B",
+        "tonalRamp": ["#2B0B06", "#47130B", "#661C11", "#892617", "#AF3120", "#D13B28", "#E9695A", "#F6B4A9"]
+      },
+      "matte-black": {
+        "role": "neutral",
+        "displayName": "Matte Black",
+        "canonical": "#0B0B0C",
+        "tonalRamp": ["#000000", "#0B0B0C", "#141413", "#1E1E1C", "#2B2A27", "#4A4844", "#8B8781", "#E8E3D9"]
+      },
+      "raised-black": {
+        "role": "neutral",
+        "displayName": "Raised Black",
+        "canonical": "#121211",
+        "tonalRamp": ["#050505", "#0B0B0C", "#121211", "#1A1A18", "#262522", "#3A3834", "#6F6B64", "#CFC7B8"]
+      },
+      "viewer-black": {
+        "role": "neutral",
+        "displayName": "Viewer Black",
+        "canonical": "#050505",
+        "tonalRamp": ["#000000", "#050505", "#0B0B0C", "#121211", "#1E1E1C", "#33322E", "#6F6B64", "#CFC7B8"]
+      },
+      "toast-black": {
+        "role": "neutral",
+        "displayName": "Toast Black",
+        "canonical": "#151413",
+        "tonalRamp": ["#050505", "#0B0B0C", "#151413", "#1E1D1B", "#2A2926", "#3B3935", "#6F6B64", "#CFC7B8"]
+      },
+      "print-white": {
+        "role": "neutral",
+        "displayName": "Print White",
+        "canonical": "#F2EFE9",
+        "tonalRamp": ["#1B1A18", "#2E2D2A", "#4A4843", "#6F6B64", "#8B8781", "#CFC7B8", "#E8E3D9", "#F2EFE9"]
+      },
+      "print-white-2": {
+        "role": "neutral",
+        "displayName": "Print White 2",
+        "canonical": "#CFC7B8",
+        "tonalRamp": ["#1A1917", "#2D2B28", "#46433E", "#625E57", "#817C73", "#A39D92", "#CFC7B8", "#F2EFE9"]
+      },
+      "warm-gray": {
+        "role": "neutral",
+        "displayName": "Warm Gray",
+        "canonical": "#8B8781",
+        "tonalRamp": ["#141311", "#232220", "#3A3834", "#55524C", "#6F6B64", "#8B8781", "#B3AEA6", "#DED8CC"]
+      },
+      "faint-gray": {
+        "role": "neutral",
+        "displayName": "Faint Gray",
+        "canonical": "#6F6B64",
+        "tonalRamp": ["#101010", "#1C1B19", "#2E2D2A", "#46443F", "#5A5751", "#6F6B64", "#9D978D", "#CFC7B8"]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(242, 239, 233, 0.16)",
+        "tonalRamp": ["rgba(242,239,233,0.04)", "rgba(242,239,233,0.08)", "rgba(242,239,233,0.12)", "rgba(242,239,233,0.16)", "rgba(242,239,233,0.24)", "rgba(242,239,233,0.32)", "rgba(242,239,233,0.48)", "rgba(242,239,233,0.64)"]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgba(242, 239, 233, 0.32)",
+        "tonalRamp": ["rgba(242,239,233,0.08)", "rgba(242,239,233,0.12)", "rgba(242,239,233,0.16)", "rgba(242,239,233,0.24)", "rgba(242,239,233,0.32)", "rgba(242,239,233,0.48)", "rgba(242,239,233,0.64)", "rgba(242,239,233,0.8)"]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": { "displayName": "Wordmark", "purpose": "The only masthead mark: GLIMPSE at 760 weight and .16em tracking, 19px on phone and 22px at ≥640px." },
+      "date": { "displayName": "Day Date", "purpose": "The plate date 2026.11.26 and other spaced caps: 11px / 520 / .22em tabular, 12px at ≥640px." },
+      "headline": { "displayName": "State Headline", "purpose": "Empty, error and no-match titles only; 24px / 600 / -0.02em." },
+      "body": { "displayName": "Body", "purpose": "Base document text at 14px / 1.45; state copy drops to 12px / 1.7." },
+      "label": { "displayName": "Caption Label", "purpose": "The default chrome voice: 8-10px uppercase with .12-.22em tracking on day metadata, rails, status bar and filters." },
+      "folio": { "displayName": "Folio", "purpose": "Four-digit tabular ordinal in the frame corner: 8px in the grid, 9px on the lead, .10-.12em tracking." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "plate-spring", "value": "240ms cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Viewer zoom and pan transform; removed while dragging." },
+      { "name": "toast-in", "value": "260ms cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Undo receipt rise from below." },
+      { "name": "skeleton-breathe", "value": "1.8s ease-in-out infinite", "purpose": "Placeholder blocks between full and 70% opacity." },
+      { "name": "refresh-spin", "value": "1s linear infinite", "purpose": "Refresh icon while a rescan is running." },
+      { "name": "kill-hold", "value": "430ms press; 380ms library hold; 340ms viewer hold", "purpose": "Long-press threshold and the delay between the KILL stamp and the trash move." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition durations clamp under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "380px", "purpose": "Down only: wordmark drops to 17px / .12em, crumbs narrow to 34%." },
+      { "name": "sm", "value": "640px", "purpose": "Masthead 64px, 24px gutters, 4-column grid, widescreen lead, right-side folder drawer, centered toast." },
+      { "name": "md", "value": "900px", "purpose": "5-column grid." },
+      { "name": "lg", "value": "1280px", "purpose": "6-column grid." },
+      { "name": "max", "value": "1320px", "purpose": "Content max width; page edge is max(16px, (100vw - 1320px) / 2)." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Sticky page-black bar with the GLIMPSE wordmark, a continuous path line to the folder sheet, and a 44px search toggle.",
+      "html": "<header class='ds-topbar'><h1 class='ds-brand'><button class='ds-wordmark'>GLIMPSE</button></h1><button class='ds-path' aria-label='切换文件夹'><span class='ds-station'></span><span class='ds-crumb ds-root'>本机</span><span class='ds-wire'></span><span class='ds-crumb'>全部照片</span><svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button><button class='ds-icon' aria-label='搜索'><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5 21 21'/></svg></button></header>",
+      "css": ".ds-topbar{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:#0B0B0C;color:#F2EFE9;border-bottom:1px solid rgba(242,239,233,0.16);font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif}.ds-brand{margin:0;font-size:0;line-height:0}.ds-wordmark{font-size:19px;font-weight:760;letter-spacing:0.16em;line-height:1;background:none;border:0;padding:0;color:#F2EFE9;cursor:pointer}.ds-wordmark:hover{color:#F2EFE9}.ds-wordmark:focus-visible{outline:1px solid #E4402B;outline-offset:3px}.ds-path{display:flex;flex:1;align-items:center;gap:7px;min-width:0;height:44px;padding:0;background:none;border:0;color:#8B8781;font-size:10px;letter-spacing:0.06em;text-align:left;cursor:pointer}.ds-path:hover{color:#F2EFE9}.ds-path:focus-visible{outline:1px solid #E4402B;outline-offset:3px}.ds-station{flex:none;width:4px;height:4px;border-radius:50%;background:#E4402B}.ds-crumb{overflow:hidden;max-width:40%;text-overflow:ellipsis;white-space:nowrap}.ds-root{color:#8B8781}.ds-crumb:not(.ds-root){color:#CFC7B8}.ds-wire{flex:1;min-width:8px;height:1px;background:rgba(242,239,233,0.16)}.ds-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;background:none;border:0;color:#CFC7B8;cursor:pointer}.ds-icon:hover{color:#F2EFE9}.ds-icon:focus-visible{outline:1px solid #E4402B;outline-offset:3px}"
+    },
+    {
+      "name": "Lead Plate",
+      "kind": "custom",
+      "refersTo": "lead-plate",
+      "description": "The day's opening 4:3 plate with a reversed white folio and a bottom caption scrim; video leads place a 9px play glyph before VIDEO in the format line. The desktop build widens it to a banner capped at 52vh.",
+      "html": "<figure class='ds-lead'><div class='ds-lead-img'></div><button class='ds-leadkill' aria-label='删除'><svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.2h9.2L17.5 7'/><path d='M10 10.5v5.5M14 10.5v5.5'/></svg></button><span class='ds-folio'>0029</span><figcaption class='ds-leadcap'><b>VID_0001.mp4</b><span><svg width='9' height='9' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.5 18 12 8 18.5z' fill='currentColor'/></svg>VIDEO · 19:58 · MP4</span></figcaption></figure>",
+      "css": ".ds-lead{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;background:#151513;font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;cursor:zoom-in}.ds-lead-img{position:absolute;inset:0;background:linear-gradient(140deg,#5B4A38 0%,#2A231D 45%,#14110F 100%)}.ds-lead .ds-folio{position:absolute;top:8px;right:8px;padding:2px 5px;background:#F2EFE9;color:#0B0B0C;font-size:9px;letter-spacing:0.12em;font-variant-numeric:tabular-nums}.ds-leadcap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:36px 10px 9px;background:linear-gradient(180deg,transparent,rgba(8,8,9,0.84));font-size:11px;letter-spacing:0.02em}.ds-leadcap b{overflow:hidden;max-width:100%;color:#F2EFE9;font-weight:520;text-overflow:ellipsis;white-space:nowrap}.ds-leadcap span{display:flex;align-items:center;gap:4px;font-size:9px;letter-spacing:0.12em;color:#CFC7B8;text-transform:uppercase}.ds-leadkill{position:absolute;top:4px;left:4px;display:none;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(242,239,233,0.24);background:rgba(11,11,12,0.66);color:#F2EFE9;cursor:pointer}.ds-leadkill:hover{border-color:#E4402B;color:#E4402B}.ds-lead:focus-visible{outline:1px solid #E4402B;outline-offset:-3px}@media (hover:hover) and (pointer:fine){.ds-lead:hover .ds-leadkill,.ds-lead:focus-within .ds-leadkill{display:flex}}"
+    },
+    {
+      "name": "Frame Tile and KILL State",
+      "kind": "custom",
+      "refersTo": "frame-tile",
+      "description": "A 1:1 hairline-separated grid frame with a translucent folio and video tag; adding is-killing draws the grayscale, red 2px border and KILL stamp.",
+      "html": "<div class='ds-tile' role='button' tabindex='0' aria-label='IMG_0042.jpg，2026.11.26 20:06'><div class='ds-tile-img'></div><span class='ds-folio'>0003</span><span class='ds-videotag'><svg width='10' height='10' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.5 18 12 8 18.5z' fill='currentColor'/></svg>VIDEO</span><button class='ds-tilekill' aria-label='删除'><svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.2h9.2L17.5 7'/><path d='M10 10.5v5.5M14 10.5v5.5'/></svg></button><span class='ds-killstamp' aria-hidden='true'>KILL</span></div>",
+      "css": ".ds-tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#121211;border-right:1px solid rgba(242,239,233,0.16);border-bottom:1px solid rgba(242,239,233,0.16);font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;cursor:zoom-in}.ds-tile-img{position:absolute;inset:0;background:linear-gradient(150deg,#3D4A3A 0%,#1E2A22 55%,#101311 100%)}.ds-folio{position:absolute;top:5px;right:6px;padding:1px 4px;background:rgba(11,11,12,0.6);color:rgba(242,239,233,0.86);font-size:8px;letter-spacing:0.1em;font-variant-numeric:tabular-nums}.ds-videotag{position:absolute;bottom:6px;left:6px;display:flex;align-items:center;gap:4px;height:18px;padding:0 5px;background:rgba(11,11,12,0.68);color:#F2EFE9;font-size:7px;letter-spacing:0.16em}.ds-tilekill{position:absolute;top:4px;left:4px;display:none;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(242,239,233,0.24);background:rgba(11,11,12,0.66);color:#F2EFE9;cursor:pointer}.ds-tilekill:hover{border-color:#E4402B;color:#E4402B}.ds-tile:focus-visible{outline:1px solid #E4402B;outline-offset:-3px}.ds-killstamp{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(11,11,12,0.35);color:#E4402B;font-size:13px;font-weight:700;letter-spacing:0.4em;text-shadow:0 0 14px rgba(0,0,0,0.8)}.ds-tile.is-killing .ds-tile-img{filter:grayscale(0.85) brightness(0.42)}.ds-tile.is-killing::after{position:absolute;inset:0;border:2px solid #E4402B;content:'';pointer-events:none}.ds-tile.is-killing .ds-killstamp{display:flex}@media (hover:hover) and (pointer:fine){.ds-tile:hover .ds-tilekill,.ds-tile:focus-within .ds-tilekill{display:flex}.ds-tile:hover .ds-tile-img{filter:brightness(1.05)}}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "A 30px square hairline rectangle for an active folder or search, with a signal-red removal mark and a 44px hit area.",
+      "html": "<div class='ds-filters'><button class='ds-chip'>文件夹 · Movies <span>×</span></button><button class='ds-chipreset'>显示全部</button></div>",
+      "css": ".ds-filters{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(242,239,233,0.16);font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif}.ds-chip{position:relative;display:flex;flex:none;align-items:center;gap:8px;height:30px;padding:0 9px;border:1px solid rgba(242,239,233,0.32);background:transparent;color:#CFC7B8;font-size:10px;letter-spacing:0.05em;white-space:nowrap;cursor:pointer}.ds-chip::after{position:absolute;inset:-7px 0;content:''}.ds-chip span{color:#E4402B}.ds-chip:hover{color:#F2EFE9}.ds-chip:focus-visible{outline:1px solid #E4402B;outline-offset:3px}.ds-chipreset{position:relative;margin-left:auto;padding:0;border:0;background:none;color:#8B8781;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer}.ds-chipreset::after{position:absolute;inset:-16px -8px;content:''}.ds-chipreset:hover{color:#CFC7B8}.ds-chipreset:focus-visible{outline:1px solid #E4402B;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A 44px square hairline action (rescan, clear filters, use folder); no fill and no hover lift, with the red focus ring as its only state change.",
+      "html": "<button class='ds-btn'><svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 11a8 8 0 1 0-2.5 6'/><path d='M20 4v7h-7'/></svg>重新扫描</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border:1px solid rgba(242,239,233,0.32);background:transparent;color:#F2EFE9;font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;font-size:10px;letter-spacing:0.14em;cursor:pointer}.ds-btn:hover{color:#F2EFE9}.ds-btn:focus-visible{outline:1px solid #E4402B;outline-offset:3px}.ds-btn:disabled{opacity:0.5;cursor:default}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "A hairline search row with no field box: transparent input, red caret, warm-gray placeholder, and true 44x44 clear/done actions that set the row's roughly 60px height.",
+      "html": "<div class='ds-search'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5 21 21'/></svg><input aria-label='搜索照片' placeholder='搜索文件名、日期或文件夹' value='zzz'><button class='ds-clear'>清除</button><button class='ds-done'>完成</button></div>",
+      "css": ".ds-search{display:flex;align-items:center;gap:10px;padding:8px 16px;background:#0B0B0C;border-bottom:1px solid rgba(242,239,233,0.16);font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;color:#8B8781}.ds-search input{flex:1;min-width:0;padding:7px 0;border:0;background:transparent;outline:none;color:#F2EFE9;font:inherit;font-size:13px;letter-spacing:0.02em;caret-color:#E4402B}.ds-search input::placeholder{color:#8B8781}.ds-clear,.ds-done{display:flex;flex:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 2px;border:0;background:none;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer}.ds-clear{color:#8B8781}.ds-done{color:#E4402B}.ds-clear:hover{color:#CFC7B8}.ds-clear:focus-visible,.ds-done:focus-visible{outline:1px solid #E4402B;outline-offset:3px}"
+    },
+    {
+      "name": "Undo Receipt",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "The fixed toast after a trash move: square, 32% hairline, toast-black fill, red square dot, a true 44x44 underlined undo, and a 28px close with an 8px pseudo hit area.",
+      "html": "<div class='ds-toast' role='status'><span class='ds-toastdot'></span><span class='ds-toastmsg'>已移入废纸篓</span><button class='ds-undo'>撤销</button><button class='ds-toastclose' aria-label='关闭提示'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'><path d='M5 5l14 14M19 5 5 19'/></svg></button></div>",
+      "css": ".ds-toast{display:flex;align-items:center;gap:10px;max-width:560px;padding:11px 13px;border:1px solid rgba(228,64,43,0.65);background:#151413;color:#CFC7B8;font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;font-size:11px}.ds-toastdot{flex:none;width:6px;height:6px;background:#E4402B}.ds-toastmsg{flex:1}.ds-undo{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-11px 0;padding:0 4px;border:0;background:none;color:#F2EFE9;font-size:10px;letter-spacing:0.1em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ds-toastclose{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;background:none;color:#8B8781;cursor:pointer}.ds-toastclose::after{position:absolute;inset:-8px;content:''}.ds-undo:focus-visible,.ds-toastclose:focus-visible{outline:1px solid #E4402B;outline-offset:3px}"
+    },
+    {
+      "name": "Folder Row",
+      "kind": "nav",
+      "refersTo": "folder-sheet",
+      "description": "A 57px hairline row in the folder drawer with a 17px folder icon, 13px name, tabular count and faint chevron.",
+      "html": "<button class='ds-folderrow'><span class='ds-folderlabel'><svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.5 6.5h6l1.7 2h9.3v10.5h-17z'/></svg>Pictures</span><span class='ds-count'>29</span><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button>",
+      "css": ".ds-folderrow{display:flex;align-items:center;gap:12px;width:100%;height:57px;padding:0 16px;border:0;border-bottom:1px solid rgba(242,239,233,0.16);background:transparent;color:#F2EFE9;font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;text-align:left;cursor:pointer}.ds-folderrow:hover{background:#121211}.ds-folderrow:focus-visible{outline:1px solid #E4402B;outline-offset:-3px}.ds-folderlabel{display:flex;flex:1;align-items:center;gap:10px;min-width:0;overflow:hidden;font-size:13px;letter-spacing:0.01em;text-overflow:ellipsis;white-space:nowrap}.ds-folderlabel svg{flex:none;color:#8B8781}.ds-count{color:#8B8781;font-size:9px;letter-spacing:0.1em;font-variant-numeric:tabular-nums}.ds-folderrow>svg{flex:none;color:#6F6B64}"
+    },
+    {
+      "name": "Viewer Bar",
+      "kind": "nav",
+      "refersTo": "viewer-bar",
+      "description": "The full-screen viewer's top bar: true-black plane, 44px close, centered tabular counter, red zoom state, link/download/delete actions.",
+      "html": "<header class='ds-viewbar'><button class='ds-vicon' aria-label='关闭'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'><path d='M5 5l14 14M19 5 5 19'/></svg></button><div class='ds-vcounter'>0001 / 30 <span class='ds-zoom'>2.0×</span></div><div class='ds-vactions'><button class='ds-link'>链接</button><button class='ds-vicon' aria-label='下载原文件'><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v11M7.5 9.5 12 14l4.5-4.5M5 19h14'/></svg></button><button class='ds-vicon ds-danger' aria-label='删除这张'><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.2h9.2L17.5 7'/><path d='M10 10.5v5.5M14 10.5v5.5'/></svg></button></div></header>",
+      "css": ".ds-viewbar{display:flex;align-items:center;gap:6px;height:56px;padding:0 8px;border-bottom:1px solid rgba(242,239,233,0.1);background:#050505;color:#CFC7B8;font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif}.ds-vicon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:#CFC7B8;cursor:pointer}.ds-vicon:hover{color:#F2EFE9}.ds-vicon:focus-visible{outline:1px solid #E4402B;outline-offset:3px}.ds-vcounter{flex:1;color:#CFC7B8;font-size:9px;letter-spacing:0.18em;text-align:center;font-variant-numeric:tabular-nums}.ds-zoom{margin-left:8px;color:#E4402B}.ds-vactions{display:flex;align-items:center}.ds-link{padding:0;border:0;background:none;color:#CFC7B8;font-size:8px;letter-spacing:0.1em;cursor:pointer}.ds-link:hover{color:#F2EFE9}.ds-danger{color:#E4402B}"
+    },
+    {
+      "name": "Status Bar",
+      "kind": "custom",
+      "refersTo": "status-bar",
+      "description": "The fixed bottom strip: red live dot, LAN label, and right-aligned tabular count and archive size.",
+      "html": "<div class='ds-status'><span class='ds-livedot'></span><span>电脑 · 局域网</span><span class='ds-statusright'>30 项 · 7.6 MB</span></div>",
+      "css": ".ds-status{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;border-top:1px solid rgba(242,239,233,0.16);background:#0B0B0C;color:#8B8781;font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;font-size:8px;letter-spacing:0.16em;text-transform:uppercase}.ds-livedot{width:5px;height:5px;border-radius:50%;background:#E4402B}.ds-statusright{margin-left:auto;color:#CFC7B8;letter-spacing:0.12em;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Scan Progress Bar",
+      "kind": "custom",
+      "refersTo": "scan-bar",
+      "description": "The indexing state above the skeleton: red live dot, print-white-2 label, right-aligned tabular warm-gray counts, hairline bottom; no percentage.",
+      "html": "<div class='ds-scanbar'><span class='ds-livedot'></span><span class='ds-scanlabel'>正在建立索引</span><span class='ds-scanmeta'>1,284 项已找到 · 846 项已处理</span></div>",
+      "css": ".ds-scanbar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(242,239,233,0.16);background:#0B0B0C;color:#8B8781;font-family:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;font-size:9px;letter-spacing:0.14em;text-transform:uppercase}.ds-scanbar .ds-livedot{flex:none;width:5px;height:5px;border-radius:50%;background:#E4402B}.ds-scanlabel{color:#CFC7B8}.ds-scanmeta{margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0.1em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Edition",
+    "overview": "Glimpse is the late-night proof sheet of a photo magazine: a dark desk, one warm work lamp, a date written like a plate caption, one lead image, and the rest of the day's frames pressed into a tight hairline grid. The interface is a picture desk's annotation layer — folios, times, sizes, folders — laid directly on the black, not a consumer photo album wrapped around it. The world is deliberately unsentimental. There are no rounded cards, no floating shadowed chips, no glass panels, and no second accent color. Photography is the only color on the page. Chrome is matte black and warm print white with 16% ink hairlines, and hierarchy comes from tracking, tiny caps, and placement rather than from large type. Red appears as a live signal or a consequence: a station dot, a focus ring, the KILL stamp, an error, the current state of a filter. Density is the product. On a phone the first viewport already shows the masthead, a continuous path line, today's date and frame count, a 4:3 lead plate with its caption rail, and the start of a three-column grid. The system never needs a dashboard, a toolbar, or a decorative hero; every element is either a photograph, a caption about it, or a control that stays at the edge of the frame.",
+    "keyCharacteristics": [
+      "Matte black planes (#0B0B0C, with a true-black viewer at #050505) and warm print white type.",
+      "Hairline rectangles everywhere; radius 0 except 4–5px status dots.",
+      "One signal red (#E4402B) for live, kill, error, and focus — never a surface fill.",
+      "Archivo alone, used editorially through weight and letter-spacing; tiny 8–11px labels are the default voice.",
+      "One lead plate per day, then a 3 / 4 / 5 / 6-column 1:1 grid separated only by 1px lines.",
+      "Deletion is a visible red KILL stamp followed by an undo receipt, never a silent disappearance."
+    ],
+    "rules": [
+      { "name": "The Photograph-Only Color Rule", "body": "Photography is the only chromatic content. UI chrome stays within black, warm white, warm gray, and signal red; never tint a surface, icon, or label to compete with an image.", "section": "colors" },
+      { "name": "The Signal Red Rule", "body": "Red is a state marker, never a surface. It appears on live/local status, focus, the kill gesture, errors, and the current state of an active control; it never fills a card, a button, a heading, or a large area. Rarity is what makes the KILL stamp legible.", "section": "colors" },
+      { "name": "The 16% Hairline Rule", "body": "Structure is drawn with one pixel at 16% ink. Use the 32% step only where the line is an interactive outline (chips, outline buttons, toast, state list emphasis); never use a full-opacity white rule.", "section": "colors" },
+      { "name": "The Caption-Scale Rule", "body": "Most interface type lives at 8–11px. If a label needs emphasis, add tracking, weight, a rule, or a corner placement before adding size; 24px is reserved for a state headline and the wordmark is the only other large mark.", "section": "typography" },
+      { "name": "The Folio Rule", "body": "Order is always four digits with leading zeros, tabular, in the top-right corner of the frame — white chip on the lead plate, translucent black chip on grid tiles. A folio is never a headline, a section number, or a margin ornament.", "section": "typography" },
+      { "name": "The Single-Grotesque Rule", "body": "One Latin family carries every role. Do not introduce a second display face, a mono face, or an editorial serif; the magazine feeling comes from spacing and small caps, not from a type pairing.", "section": "typography" },
+      { "name": "The Plate-then-Grid Rule", "body": "Every day opens with exactly one lead plate and a caption rail; the rest of the day is a hairline grid. Never render a uniform wall of equal tiles — the lead is what makes the page an edit.", "section": "layout" },
+      { "name": "The Hairline Grid Rule", "body": "Frames are separated by 1px 16% hairlines, not gaps. No card padding, no rounded masks, no floating gutters between photos; the grid is pressed together like a printed contact sheet.", "section": "layout" },
+      { "name": "The 52vh Lead Rule", "body": "On desktop the lead may widen into a banner, but its height never exceeds 52vh (and never 560px, and never wider than a 2.33:1 crop). The grid must stay visible in the first viewport.", "section": "layout" },
+      { "name": "The Flat-Plane Rule", "body": "Surfaces are flat at rest and in every state. Do not add shadows, glows, borders with blur, translucent panels, or glass to suggest depth; use a darker plane or a hairline instead.", "section": "elevation" },
+      { "name": "The Scrim-Only Gradient Rule", "body": "A gradient is allowed only when it protects text over a photograph. Never use a gradient as decoration, a button fill, or a way to make a surface feel premium.", "section": "elevation" },
+      { "name": "The Square Corner Rule", "body": "Radius is 0 on every surface and control. If a shape needs to feel softer, it does not belong in this world; the only permitted 50% is a 4–5px status dot.", "section": "shapes" },
+      { "name": "The Hand-Drawn Hairline Rule", "body": "Icons are 1.5px currentColor strokes with round caps, sized 10–24px. No filled pictograms, emoji, icon fonts, or 1px hairline icons that disappear at small sizes.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep every day a lead plate plus a hairline grid; never substitute a uniform tile wall.",
+      "Do put a four-digit tabular folio in the top-right corner of every frame, white on the lead and translucent-black on tiles.",
+      "Do draw structure with 1px 16% hairlines and interactive outlines with the 32% step.",
+      "Do use Archivo at 8–13px for chrome, with tracking and uppercase doing the editorial work; reserve 24px for state headlines.",
+      "Do keep signal red small, state-bound, and rare: live, focus, kill, error, current state.",
+      "Do give every control a true 44px hit area: search 清除/完成 and the toast's 撤销 are 44×44 elements themselves, while visibly smaller chips, close controls, and resets use pseudo-element extension; keep all visible controls square.",
+      "Do announce deletion with the KILL stamp and follow it with an undo receipt.",
+      "Do keep icons at 1.5px currentColor strokes with round caps, and preserve the red focus ring and reduced-motion behavior."
+    ],
+    "donts": [
+      "Don't round the corners of cards, tiles, chips, buttons, sheets, or toasts; radius 0, with circles only for 4–5px status dots.",
+      "Don't add box shadows, glows, blur, glass, or translucent floating panels; depth comes from black steps and hairlines.",
+      "Don't introduce a second accent color, colored chrome, or decorative gradients; the scrim under lead captions is the only gradient that is not a skeleton placeholder.",
+      "Don't enlarge the folio into display numerals or move it out of the frame corner.",
+      "Don't use a display serif, a mono face, or a second type family to make the page feel more editorial.",
+      "Don't place rounded, shadowed chips or floating action buttons over the photo grid; that is the album default this world rejects.",
+      "Don't animate chrome or add scroll effects; limit motion to the skeleton breathe, refresh spin, toast entrance, and plate transform, all under the reduced-motion clamp.",
+      "Don't use glyph icons, emoji, or filled icon-font imagery in place of the 1.5px drawn icon set."
+    ]
+  }
+}
