@@ -24,6 +24,9 @@ import { IconChevronRight } from "./Icons";
 
 const PAGE = 120;
 const KILL_MS = 380;
+const GROUP_KEY = "glimpse:group";
+
+type GroupBy = "date" | "folder";
 
 type ToastState =
   | {
@@ -214,6 +217,8 @@ export default function Library() {
   const [folder, setFolder] = useState<{ path: string; name: string } | null>(
     null,
   );
+  const [groupBy, setGroupBy] = useState<GroupBy>("date");
+  const [booting, setBooting] = useState(true);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [status, setStatus] = useState<StatusResponse | null>(null);
   const [viewer, setViewer] = useState<{ index: number } | null>(null);
@@ -228,9 +233,14 @@ export default function Library() {
   const seqRef = useRef(0);
   const moreRef = useRef(false);
   const killingRef = useRef(false);
-  const stateRef = useRef<{ query: string; folderPath: string | null }>({
+  const stateRef = useRef<{
+    query: string;
+    folderPath: string | null;
+    groupBy: GroupBy;
+  }>({
     query: "",
     folderPath: null,
+    groupBy: "date",
   });
 
   const fetchPage = useCallback(
@@ -251,13 +261,18 @@ export default function Library() {
       let scanResponse = false;
 
       try {
-        const { query: activeQuery, folderPath } = stateRef.current;
+        const {
+          query: activeQuery,
+          folderPath,
+          groupBy: activeGroupBy,
+        } = stateRef.current;
         const params = new URLSearchParams({
           offset: String(offset),
           limit: String(PAGE),
         });
         if (activeQuery) params.set("q", activeQuery);
         if (folderPath) params.set("path", folderPath);
+        if (activeGroupBy === "folder") params.set("group", "folder");
         const response = await fetch(`/api/library?${params.toString()}`, {
           cache: "no-store",
         });
@@ -320,6 +335,14 @@ export default function Library() {
     if (params.get("folders") === "1") {
       setSheetOpen(true);
     }
+    try {
+      if (window.localStorage.getItem(GROUP_KEY) === "folder") {
+        setGroupBy("folder");
+      }
+    } catch {
+      // localStorage can be unavailable in private contexts
+    }
+    setBooting(false);
   }, []);
 
   useEffect(() => {
@@ -328,22 +351,30 @@ export default function Library() {
   }, [queryInput]);
 
   useEffect(() => {
-    stateRef.current = { query, folderPath: folder?.path ?? null };
+    // Wait for the URL/localStorage boot read so the first request already
+    // carries the persisted grouping mode.
+    if (booting) return;
+    stateRef.current = { query, folderPath: folder?.path ?? null, groupBy };
     void fetchPage(0, "reset");
-  }, [query, folder, fetchPage]);
+  }, [booting, query, folder, groupBy, fetchPage]);
 
   useEffect(() => {
     if (!scanning) return;
     let cancelled = false;
 
     const tick = async () => {
-      const { query: activeQuery, folderPath } = stateRef.current;
+      const {
+        query: activeQuery,
+        folderPath,
+        groupBy: activeGroupBy,
+      } = stateRef.current;
       const params = new URLSearchParams({
         offset: "0",
         limit: String(PAGE),
       });
       if (activeQuery) params.set("q", activeQuery);
       if (folderPath) params.set("path", folderPath);
+      if (activeGroupBy === "folder") params.set("group", "folder");
 
       try {
         const response = await fetch(`/api/library?${params.toString()}`, {
@@ -407,22 +438,33 @@ export default function Library() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  const days = useMemo(() => {
+  const sections = useMemo(() => {
     const grouped: Array<{
-      date: string;
+      key: string;
+      label: string;
+      groupPath: string | null;
+      date: string | null;
       list: Array<{ item: MediaItem; ord: number }>;
     }> = [];
     let current: (typeof grouped)[number] | null = null;
     items.forEach((item, index) => {
       const ord = index + 1;
-      if (!current || current.date !== item.date) {
-        current = { date: item.date, list: [] };
+      const group = groupBy === "folder" ? item.group : undefined;
+      const key = groupBy === "folder" ? (group?.key ?? item.root) : item.date;
+      if (!current || current.key !== key) {
+        current = {
+          key,
+          label: groupBy === "folder" ? (group?.name ?? "本目录") : item.date,
+          groupPath: groupBy === "folder" ? (group?.path ?? null) : null,
+          date: groupBy === "date" ? item.date : null,
+          list: [],
+        };
         grouped.push(current);
       }
       current.list.push({ item, ord });
     });
     return grouped;
-  }, [items]);
+  }, [items, groupBy]);
 
   const rootName = useMemo(() => {
     if (!folder) {
@@ -563,6 +605,29 @@ export default function Library() {
     void fetchPage(items.length, "more");
   }, [fetchPage, items.length]);
 
+  const toggleGroupBy = useCallback(() => {
+    const next: GroupBy = groupBy === "date" ? "folder" : "date";
+    seqRef.current += 1;
+    setGroupBy(next);
+    setLoading(true);
+    setError(null);
+    setItems([]);
+    setTotal(0);
+    setHasMore(false);
+    try {
+      window.localStorage.setItem(GROUP_KEY, next);
+    } catch {
+      // ignore storage failures
+    }
+    window.scrollTo({ top: 0 });
+  }, [groupBy]);
+
+  const enterGroup = useCallback((path: string | null, name: string) => {
+    if (!path) return;
+    setFolder({ path, name });
+    window.scrollTo({ top: 0 });
+  }, []);
+
   const rootMissing = status?.roots.filter((root) => root.missing) ?? [];
 
   return (
@@ -588,16 +653,26 @@ export default function Library() {
           aria-label="切换文件夹"
         >
           <span className="station" />
-          {folder?.name !== rootName ? (
+          {folder && folder.name !== rootName ? (
             <>
               <span className="crumb root">{rootName}</span>
               <span className="wire" />
-              <span className="crumb current">{folder?.name ?? "全部照片"}</span>
+              <span className="crumb current">{folder.name}</span>
             </>
           ) : (
             <span className="crumb current">{folder?.name ?? "全部照片"}</span>
           )}
           <IconChevronRight size={12} />
+        </button>
+
+        <button
+          className="groupbtn"
+          data-active={groupBy === "folder"}
+          onClick={toggleGroupBy}
+          aria-label={`当前按${groupBy === "date" ? "日期" : "文件夹"}分组，点击改为按${groupBy === "date" ? "文件夹" : "日期"}分组`}
+          title={`当前按${groupBy === "date" ? "日期" : "文件夹"}分组，点击切换`}
+        >
+          {groupBy === "date" ? "日期" : "文件夹"}
         </button>
 
         <button
@@ -748,20 +823,44 @@ export default function Library() {
           </div>
         )}
 
-        {days.map((day, dayIndex) => {
-          const lead = day.list[0];
-          const rest = day.list.slice(1);
-          const videos = day.list.filter(
+        {sections.map((section, sectionIndex) => {
+          const lead = section.list[0];
+          const rest = section.list.slice(1);
+          const videos = section.list.filter(
             (entry) => entry.item.kind === "video",
           ).length;
           return (
-            <section className="day" key={day.date}>
+            <section className="day" key={section.key}>
               <header className="dayhead">
-                <h2 className="daydate">{dayLabel(day.date)}</h2>
+                {groupBy === "folder" ? (
+                  section.groupPath ? (
+                    <h2 className="daydate foldername">
+                      <button
+                        type="button"
+                        className="folderopen"
+                        onClick={() =>
+                          enterGroup(section.groupPath, section.label)
+                        }
+                        aria-label={`只看文件夹 ${section.label}`}
+                      >
+                        <span className="foldernamelabel">
+                          {section.label}
+                        </span>
+                        <IconChevronRight size={12} />
+                      </button>
+                    </h2>
+                  ) : (
+                    <h2 className="daydate foldername">{section.label}</h2>
+                  )
+                ) : (
+                  <h2 className="daydate">
+                    {dayLabel(section.date as string)}
+                  </h2>
+                )}
                 <div className="daymeta">
                   {loading && items.length === 0
                     ? "—"
-                    : `${day.list.length} ${day.list.length === 1 ? "FRAME" : "FRAMES"}`}
+                    : `${section.list.length} ${section.list.length === 1 ? "FRAME" : "FRAMES"}`}
                   {videos > 0 ? ` · ${videos} VIDEO` : ""}
                 </div>
               </header>
@@ -769,7 +868,7 @@ export default function Library() {
                 item={lead.item}
                 ordinal={lead.ord}
                 lead
-                eager={dayIndex === 0}
+                eager={sectionIndex === 0}
                 killing={killing === lead.item.path}
                 onOpen={open}
                 onKill={kill}
@@ -782,7 +881,9 @@ export default function Library() {
                 <span>{extLabel(lead.item.ext)}</span>
                 <span>{formatBytes(lead.item.size)}</span>
                 <span className="railpath">
-                  {folderOf(lead.item) || basenameOf(lead.item.root)}
+                  {groupBy === "folder"
+                    ? dayLabel(lead.item.date)
+                    : folderOf(lead.item) || basenameOf(lead.item.root)}
                 </span>
               </div>
               {rest.length > 0 && (

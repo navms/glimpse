@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cacheDir, getRoots, rootsKey } from "./roots";
 import { readExifDate } from "./exif";
+import { decorateFolderGroups } from "./groups";
 import { extOf, isSupported, kindFor } from "./paths";
 import type { MediaItem, RootInfo } from "./types";
 
@@ -355,6 +356,36 @@ export async function ensureIndexLoaded(): Promise<void> {
 export function getIndexIfReady(): IndexCache | null {
   if (!cache || cache.key !== rootsKey()) return null;
   return cache;
+}
+
+let folderGroupCache:
+  | {
+      items: MediaItem[];
+      scope: string | null;
+      revision: number;
+      sorted: MediaItem[];
+    }
+  | null = null;
+
+/**
+ * Folder-grouped, scope-filtered copy of the index, ordered by group recency.
+ * Cached for one scope; invalidated when the index is rebuilt or mutated.
+ * Callers must treat the result as read-only.
+ */
+export function getFolderGroupedItems(scope: string | null): MediaItem[] {
+  if (!cache) return [];
+  if (
+    folderGroupCache &&
+    folderGroupCache.items === cache.items &&
+    folderGroupCache.scope === scope &&
+    folderGroupCache.revision === revision
+  ) {
+    return folderGroupCache.sorted;
+  }
+
+  const sorted = decorateFolderGroups(cache.items, scope);
+  folderGroupCache = { items: cache.items, scope, revision, sorted };
+  return sorted;
 }
 
 export function ensureScanStarted(): void {

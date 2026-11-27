@@ -1,5 +1,14 @@
 export type MediaKind = "image" | "video";
 
+export interface MediaGroup {
+  /** Stable key for the group (the folder's absolute path, or the scope). */
+  key: string;
+  /** Display name: the child folder name, or "本目录" for loose files. */
+  name: string;
+  /** Folder to drill into; null for files sitting directly in the scope. */
+  path: string | null;
+}
+
 export interface MediaItem {
   id: string;
   path: string;
@@ -12,6 +21,11 @@ export interface MediaItem {
   ts: number;
   date: string;
   size: number;
+  /**
+   * Present only in /api/library responses when group=folder; computed per
+   * request and never persisted in the scan index.
+   */
+  group?: MediaGroup;
 }
 
 export interface RootInfo {

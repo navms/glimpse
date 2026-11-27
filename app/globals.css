@@ -161,6 +161,36 @@ img {
   color: var(--faint);
 }
 
+.groupbtn {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-width: 44px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.groupbtn::after {
+  position: absolute;
+  inset: -7px 0;
+  content: "";
+}
+
+.groupbtn:hover {
+  color: var(--ink);
+}
+
+.groupbtn[data-active="true"] {
+  color: var(--ink);
+}
+
 .iconbtn {
   display: flex;
   flex: none;
@@ -338,6 +368,45 @@ main {
   color: var(--muted);
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
+}
+
+.foldername {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 520;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.folderopen {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.folderopen::after {
+  position: absolute;
+  inset: -12px -8px;
+  content: "";
+}
+
+.folderopen svg {
+  flex: none;
+  color: var(--faint);
+}
+
+.foldernamelabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .lead {
@@ -1399,6 +1468,19 @@ main {
   }
 }
 
+@media (max-width: 480px) {
+  /* The group control costs the path line ~46px; keep the current folder
+     readable and let the folder sheet carry the full breadcrumb. */
+  .folderline .crumb.root,
+  .folderline .wire {
+    display: none;
+  }
+
+  .folderline .crumb.current {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 380px) {
   .wordmark {
     font-size: 17px;
@@ -1407,6 +1489,11 @@ main {
 
   .crumb {
     max-width: 34%;
+  }
+
+  .groupbtn {
+    padding: 0 5px;
+    letter-spacing: 0.06em;
   }
 }
 

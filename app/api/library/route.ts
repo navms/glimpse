@@ -3,10 +3,12 @@ import {
   configuredRoots,
   ensureIndexLoaded,
   ensureScanStarted,
+  getFolderGroupedItems,
   getIndexIfReady,
   getScanState,
 } from "@/lib/index";
 import { safeResolve } from "@/lib/paths";
+import type { MediaItem } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +17,7 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const folder = (params.get("path") || "").trim();
   const q = (params.get("q") || "").trim().toLowerCase();
+  const groupByFolder = (params.get("group") || "").trim() === "folder";
   const offset = Math.max(
     0,
     Math.min(1_000_000, Number.parseInt(params.get("offset") || "0", 10) || 0),
@@ -56,7 +59,36 @@ export async function GET(request: Request) {
     );
   }
 
-  let list = index.items;
+  const terms = q
+    ? Array.from(new Set([q, q.replaceAll(".", "-"), q.replaceAll("-", ".")]))
+    : null;
+  const matchesQuery = (item: MediaItem) => {
+    if (!terms) return true;
+    const rel = item.rel.toLowerCase();
+    const name = item.name.toLowerCase();
+    return terms.some(
+      (term) =>
+        rel.includes(term) || name.includes(term) || item.date.includes(term),
+    );
+  };
+
+  if (groupByFolder) {
+    const ordered = getFolderGroupedItems(folderPath);
+    const matched = terms ? ordered.filter(matchesQuery) : ordered;
+    const items = matched.slice(offset, offset + limit);
+    return Response.json(
+      {
+        total: matched.length,
+        offset,
+        hasMore: offset + items.length < matched.length,
+        items,
+        roots: index.roots,
+      },
+      { headers: { "cache-control": "no-store" } },
+    );
+  }
+
+  let list: MediaItem[] = index.items;
   if (folderPath) {
     list = list.filter(
       (item) =>
@@ -64,21 +96,7 @@ export async function GET(request: Request) {
         item.path.startsWith(folderPath + path.sep),
     );
   }
-  if (q) {
-    const terms = new Set([
-      q,
-      q.replaceAll(".", "-"),
-      q.replaceAll("-", "."),
-    ]);
-    list = list.filter((item) => {
-      const rel = item.rel.toLowerCase();
-      const name = item.name.toLowerCase();
-      return Array.from(terms).some(
-        (term) =>
-          rel.includes(term) || name.includes(term) || item.date.includes(term),
-      );
-    });
-  }
+  if (terms) list = list.filter(matchesQuery);
 
   const items = list.slice(offset, offset + limit);
   return Response.json(

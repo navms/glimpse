@@ -78,6 +78,12 @@ components:
     textColor: "{colors.print-white-2}"
     rounded: "{rounded.none}"
     size: "44px"
+  group-mode-chip:
+    backgroundColor: "transparent"
+    textColor: "{colors.print-white-2}"
+    rounded: "{rounded.none}"
+    height: "30px"
+    padding: "0 7px"
   search-field:
     backgroundColor: "transparent"
     textColor: "{colors.print-white}"
@@ -243,6 +249,7 @@ Image geometry is fixed: 4:3 for the lead plate on phone, a bounded widescreen b
 - **Wordmark:** `GLIMPSE` at 760 weight, `.16em`; pressing it clears folder and search and returns to the top.
 - **Path line:** A 44px hit area with a 4px signal-red station dot, an optional root crumb in warm gray, a flexible 1px wire, the current crumb in print-white-2, and a 12px chevron in faint gray. It opens the folder sheet; the whole path is the control, not just the text.
 - **Search toggle:** A 44×44px icon button in print-white-2, brightening to print white on hover.
+- **Group mode chip:** A 30px square hairline chip (32% border, 9px / `.12em`) between the path line and the search toggle, showing the current grouping (`日期` or `文件夹`). Tapping it switches the waterfall between date sections and folder sections; the label brightens to print white in folder mode, and the `::after` inset extends the hit area to 44px. The choice persists in `localStorage`.
 
 ### Search and Filters
 - **Search row:** Sticky under the masthead, page-black, hairline bottom; 16px gutters. Transparent 13px input with `.02em` tracking, red caret, warm-gray placeholder, no box or outline around the field. The row grows to about 60px because its two actions are true 44px targets.
@@ -254,6 +261,7 @@ Image geometry is fixed: 4:3 for the lead plate on phone, a bounded widescreen b
 - **Header:** Date as `2026.11.26` (11px / 520 / `.22em`, tabular, print-white-2) with `21 FRAMES · 1 VIDEO` at the right (8px / `.18em`, uppercase, warm gray). The count is the day's frames, not the whole library; singular is `FRAME`.
 - **Lead:** The first frame of the day, with its caption rail.
 - **Grid:** The remaining frames in 3 columns on phone, 4 / 5 / 6 at 640 / 900 / 1280px.
+- **Folder variant:** In folder grouping the header shows the child folder name at 13px / 520 / `.02em` in print white (truncating with an ellipsis) instead of a date, keeping the `N FRAMES · M VIDEO` meta. A folder header is a button with a 12px faint chevron and a 44px extended hit area; it drills into that folder. The `本目录` group holding files that sit directly in the scope is plain text and does not drill. The lead, grid, and folios are unchanged; the caption rail's trailing cell shows the lead frame's date instead of its folder path.
 
 ### Lead Plate (signature)
 - **Shape:** Full-width within 16px gutters, 4:3, page-black fallback, `object-fit: cover`; on desktop a banner bounded by `min(52vh, 560px, (100vw - 48px)/2.33)`.
