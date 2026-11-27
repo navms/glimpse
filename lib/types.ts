@@ -70,8 +70,11 @@ export interface StatusResponse {
   size: number;
   roots: RootInfo[];
   urls: string[];
+  /** Trusted origin injected by the TLS gateway (https://host:port). */
+  origin?: string;
+  /** Name of the matched trusted network, e.g. "home" or "hotspot". */
+  network?: string;
   scannedAt: number;
-  cacheDir: string;
   scanning?: boolean;
   scanFound?: number;
   scanIndexed?: number;

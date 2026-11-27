@@ -1509,3 +1509,135 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── login ───────────────────────────────────────────────── */
+
+.login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(
+      60% 40% at 50% 0%,
+      rgba(228, 64, 43, 0.08),
+      transparent 70%
+    ),
+    var(--ground);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 34px 28px 28px;
+  border: 1px solid var(--line);
+  background: var(--ground-raised);
+}
+
+.login-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border: 1px solid var(--line-strong);
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.login-card h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.login-hint {
+  margin: 8px 0 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-field span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.login-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 16px;
+  outline: none;
+  appearance: none;
+}
+
+.login-field input:focus {
+  border-color: var(--line-strong);
+}
+
+.login-error {
+  margin: 0;
+  color: var(--red);
+  font-size: 12px;
+}
+
+.login-submit {
+  min-height: 46px;
+  margin-top: 4px;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 160ms ease;
+}
+
+.login-submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.login-note {
+  margin: 22px 0 0;
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.logout {
+  display: block;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.logout:hover {
+  color: var(--ink);
+}

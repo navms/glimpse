@@ -7,6 +7,7 @@ import {
   getScanState,
 } from "@/lib/index";
 import { getRoots } from "@/lib/roots";
+import { requireApiAuth } from "@/lib/guards";
 import { safeResolve } from "@/lib/paths";
 import type { FolderNode } from "@/lib/types";
 
@@ -14,6 +15,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
+  const unauthorized = requireApiAuth(request);
+  if (unauthorized) return unauthorized;
+
   const params = new URL(request.url).searchParams;
   const target = (params.get("path") || "").trim();
   await ensureIndexLoaded();

@@ -7,6 +7,7 @@ import {
   getIndexIfReady,
   getScanState,
 } from "@/lib/index";
+import { requireApiAuth } from "@/lib/guards";
 import { safeResolve } from "@/lib/paths";
 import type { MediaItem } from "@/lib/types";
 
@@ -14,6 +15,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
+  const unauthorized = requireApiAuth(request);
+  if (unauthorized) return unauthorized;
+
   const params = new URL(request.url).searchParams;
   const folder = (params.get("path") || "").trim();
   const q = (params.get("q") || "").trim().toLowerCase();

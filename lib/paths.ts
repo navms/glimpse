@@ -48,6 +48,50 @@ export function safeResolve(input: string): string | null {
   return null;
 }
 
+/**
+ * Resolves a path that may not exist yet (used by restore). The nearest
+ * existing ancestor is realpath-resolved and must stay inside a configured
+ * root, so a symlinked parent cannot redirect the write outside the library.
+ */
+export async function safeResolveForWrite(
+  input: string,
+): Promise<string | null> {
+  if (!input || input.includes("\0")) return null;
+  const resolved = path.resolve(input);
+
+  const realRoots = await Promise.all(
+    getRoots().map(async (root) => {
+      try {
+        return await fs.promises.realpath(root);
+      } catch {
+        return root;
+      }
+    }),
+  );
+
+  const tail: string[] = [];
+  let cursor = resolved;
+  while (true) {
+    let real: string | null = null;
+    try {
+      real = await fs.promises.realpath(cursor);
+    } catch {
+      real = null;
+    }
+    if (real) {
+      const inside = realRoots.some(
+        (root) => real === root || real.startsWith(root + path.sep),
+      );
+      if (!inside) return null;
+      return tail.length ? path.join(real, ...tail.reverse()) : real;
+    }
+    const parent = path.dirname(cursor);
+    if (parent === cursor) return null;
+    tail.push(path.basename(cursor));
+    cursor = parent;
+  }
+}
+
 export async function statFile(input: string) {
   const resolved = safeResolve(input);
   if (!resolved) return null;

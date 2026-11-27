@@ -11,6 +11,7 @@ import {
   thumbUrl,
   timeOf,
 } from "@/lib/format";
+import { apiFetch } from "@/lib/client";
 import FolderSheet from "./FolderSheet";
 import PlateViewer from "./PlateViewer";
 import {
@@ -273,7 +274,7 @@ export default function Library() {
         if (activeQuery) params.set("q", activeQuery);
         if (folderPath) params.set("path", folderPath);
         if (activeGroupBy === "folder") params.set("group", "folder");
-        const response = await fetch(`/api/library?${params.toString()}`, {
+        const response = await apiFetch(`/api/library?${params.toString()}`, {
           cache: "no-store",
         });
         const data = (await response.json()) as LibraryResponse & {
@@ -315,7 +316,7 @@ export default function Library() {
 
   const loadStatus = useCallback(async () => {
     try {
-      const response = await fetch("/api/status", { cache: "no-store" });
+      const response = await apiFetch("/api/status", { cache: "no-store" });
       if (response.ok) setStatus((await response.json()) as StatusResponse);
     } catch {
       // the folder sheet will show the error state
@@ -377,7 +378,7 @@ export default function Library() {
       if (activeGroupBy === "folder") params.set("group", "folder");
 
       try {
-        const response = await fetch(`/api/library?${params.toString()}`, {
+        const response = await apiFetch(`/api/library?${params.toString()}`, {
           cache: "no-store",
         });
         const data = (await response.json()) as LibraryResponse & {
@@ -494,7 +495,7 @@ export default function Library() {
       setKilling(item.path);
       if (!options?.instant) await delay(KILL_MS);
       try {
-        const response = await fetch("/api/delete", {
+        const response = await apiFetch("/api/delete", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ path: item.path }),
@@ -544,7 +545,7 @@ export default function Library() {
     async (current: ToastState) => {
       if (!current.undo) return;
       try {
-        const response = await fetch("/api/restore", {
+        const response = await apiFetch("/api/restore", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
@@ -573,10 +574,10 @@ export default function Library() {
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      const response = await fetch("/api/refresh", { method: "POST" });
+      const response = await apiFetch("/api/refresh", { method: "POST" });
       if (!response.ok) throw new Error("无法开始重新扫描");
       while (true) {
-        const statusResponse = await fetch("/api/status", {
+        const statusResponse = await apiFetch("/api/status", {
           cache: "no-store",
         });
         if (!statusResponse.ok) throw new Error("无法读取扫描状态");

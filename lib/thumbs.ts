@@ -158,7 +158,8 @@ export async function ensureThumb(
   h: number,
 ): Promise<string | null> {
   const dir = thumbDir();
-  await fs.promises.mkdir(dir, { recursive: true });
+  await fs.promises.mkdir(dir, { recursive: true, mode: 0o700 });
+  await fs.promises.chmod(dir, 0o700).catch(() => undefined);
   const out = path.join(
     dir,
     `${hash(`${src}|${mtimeMs}|${w}x${h}`)}.jpg`,
@@ -194,7 +195,8 @@ export async function ensurePreview(
 ): Promise<string | null> {
   if (!["heic", "heif", "tif", "tiff"].includes(ext)) return null;
   const dir = previewDir();
-  await fs.promises.mkdir(dir, { recursive: true });
+  await fs.promises.mkdir(dir, { recursive: true, mode: 0o700 });
+  await fs.promises.chmod(dir, 0o700).catch(() => undefined);
   const out = path.join(dir, `${hash(`preview|${src}|${mtimeMs}`)}.jpg`);
   if (await exists(out)) return out;
   const inflight = pending.get(out);

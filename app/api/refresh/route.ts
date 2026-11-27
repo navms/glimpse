@@ -1,3 +1,4 @@
+import { requireApiAuth } from "@/lib/guards";
 import {
   ensureIndexLoaded,
   getScanState,
@@ -7,7 +8,10 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+export async function POST(request: Request) {
+  const unauthorized = requireApiAuth(request);
+  if (unauthorized) return unauthorized;
+
   await ensureIndexLoaded();
   refreshInBackground();
   const scanState = getScanState();

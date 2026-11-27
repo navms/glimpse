@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FoldersResponse, StatusResponse } from "@/lib/types";
+import { apiFetch } from "@/lib/client";
 import {
   IconChevronRight,
   IconClose,
@@ -40,7 +41,7 @@ export default function FolderSheet({
     setError(null);
     try {
       const query = target ? `?path=${encodeURIComponent(target)}` : "";
-      const res = await fetch(`/api/folders${query}`, { cache: "no-store" });
+      const res = await apiFetch(`/api/folders${query}`, { cache: "no-store" });
       const json = (await res.json()) as FoldersResponse & { error?: string };
       if (!res.ok) throw new Error(json.error || "读取文件夹失败");
       setData(json);
@@ -72,9 +73,9 @@ export default function FolderSheet({
   async function refresh() {
     setRefreshing(true);
     try {
-      await fetch("/api/refresh", { method: "POST" });
+      await apiFetch("/api/refresh", { method: "POST" });
       while (true) {
-        const response = await fetch("/api/status", { cache: "no-store" });
+        const response = await apiFetch("/api/status", { cache: "no-store" });
         if (!response.ok) break;
         const state = (await response.json()) as StatusResponse;
         if (!state.scanning) break;
@@ -95,6 +96,18 @@ export default function FolderSheet({
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+    }
+  }
+
+  async function logout() {
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+    } finally {
+      window.location.replace("/login");
     }
   }
 
@@ -223,7 +236,7 @@ export default function FolderSheet({
         )}
 
         {status?.urls[0] && (
-          <div className="lanlabel">手机在同一 Wi-Fi 下打开</div>
+          <div className="lanlabel">手机在同一 Wi-Fi 或热点下打开</div>
         )}
         {status?.urls[0] && (
           <button className="lanurl" onClick={copyUrl}>
@@ -231,6 +244,10 @@ export default function FolderSheet({
             <b>{copied ? "已复制" : "复制"}</b>
           </button>
         )}
+
+        <button className="logout" onClick={logout}>
+          退出登录
+        </button>
       </footer>
     </div>
   );

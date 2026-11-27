@@ -1,13 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
+import { requireApiAuth } from "@/lib/guards";
 import { addToIndex } from "@/lib/index";
-import { safeResolve } from "@/lib/paths";
+import { safeResolveForWrite } from "@/lib/paths";
 import { trashDir } from "@/lib/roots";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  const unauthorized = requireApiAuth(request);
+  if (unauthorized) return unauthorized;
+
   let body: { trashedPath?: string; originalPath?: string } | null = null;
   try {
     body = await request.json();
@@ -15,11 +19,31 @@ export async function POST(request: Request) {
     body = null;
   }
 
-  const trashed = (body?.trashedPath || "").trim();
-  const original = safeResolve((body?.originalPath || "").trim());
-  const trash = trashDir();
+  const trashedInput = (body?.trashedPath || "").trim();
+  const original = await safeResolveForWrite((body?.originalPath || "").trim());
+  const trash = path.resolve(trashDir());
 
-  if (!trashed || !trashed.startsWith(trash + path.sep)) {
+  // Only a regular file that is a *direct* child of ~/.Trash may be restored.
+  // Resolving the path first blocks "~/.Trash/../secret" style traversal, and
+  // realpath keeps a symlink inside the trash from escaping it.
+  let trashed: string | null = null;
+  if (trashedInput) {
+    const resolved = path.resolve(trashedInput);
+    if (path.dirname(resolved) === trash) {
+      try {
+        const info = await fs.promises.lstat(resolved);
+        if (!info.isSymbolicLink() && info.isFile()) {
+          const real = await fs.promises.realpath(resolved);
+          const realTrash = await fs.promises.realpath(trash);
+          if (path.dirname(real) === realTrash) trashed = real;
+        }
+      } catch {
+        // not a regular file inside the trash
+      }
+    }
+  }
+
+  if (!trashed) {
     return Response.json({ error: "无法撤销这次删除" }, { status: 400 });
   }
   if (!original) {

@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { extOf, mimeFor, statFile } from "@/lib/paths";
+import { requireApiAuth } from "@/lib/guards";
+import { extOf, isSupported, mimeFor, statFile } from "@/lib/paths";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,11 +13,16 @@ function disposition(name: string): string {
 }
 
 async function serve(request: Request, isHead: boolean) {
+  const unauthorized = requireApiAuth(request);
+  if (unauthorized) return unauthorized;
+
   const url = new URL(request.url);
   const found = await statFile(url.searchParams.get("path") || "");
-  if (!found) return new Response(null, { status: 404 });
+  if (!found || !isSupported(found.realPath)) {
+    return new Response(null, { status: 404 });
+  }
 
-  const file = found.path;
+  const file = found.realPath;
   const size = found.stat.size;
   const ext = extOf(file);
   const headers = new Headers({

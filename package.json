@@ -3,11 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "dev": "next dev -H 127.0.0.1 -p 3000",
     "build": "next build",
-    "start": "next start -H 0.0.0.0 -p 3000"
+    "start": "NODE_ENV=production node server.mjs",
+    "setup": "./scripts/secure-setup.sh",
+    "tls": "./scripts/setup-tls.sh",
+    "trust": "./scripts/trust-network.sh",
+    "network": "./scripts/network-status.sh"
   },
   "dependencies": {
+    "@next/env": "16.4.6",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"

@@ -218,7 +218,8 @@ async function build(key: string): Promise<IndexCache> {
 async function savePersisted(next: IndexCache): Promise<void> {
   if (next.roots.every((root) => root.missing)) return;
   try {
-    await fs.promises.mkdir(cacheDir(), { recursive: true });
+    await fs.promises.mkdir(cacheDir(), { recursive: true, mode: 0o700 });
+    await fs.promises.chmod(cacheDir(), 0o700).catch(() => undefined);
     const file = indexFile();
     const tmp = `${file}.${process.pid}.tmp`;
     const payload: PersistedIndex = {
@@ -229,7 +230,8 @@ async function savePersisted(next: IndexCache): Promise<void> {
       size: next.size,
       builtAt: next.builtAt,
     };
-    await fs.promises.writeFile(tmp, JSON.stringify(payload));
+    await fs.promises.writeFile(tmp, JSON.stringify(payload), { mode: 0o600 });
+    await fs.promises.chmod(tmp, 0o600).catch(() => undefined);
     await fs.promises.rename(tmp, file);
   } catch {
     // The in-memory index remains usable even when the cache cannot be written.

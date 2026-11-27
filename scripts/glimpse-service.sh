@@ -8,6 +8,7 @@ echo "[glimpse] starting from $PROJECT_DIR at $(date)"
 echo "[glimpse] node: $(command -v node) $(node -v 2>/dev/null || true)"
 
 export NODE_ENV=production
+export NEXT_TELEMETRY_DISABLED=1
 
 # If the archive lives on an external volume that mounts a little after
 # login, give it up to a minute before starting the server. If it is still
@@ -29,9 +30,23 @@ if [ -f .env.local ]; then
   fi
 fi
 
+if ! grep -q '^GLIMPSE_SESSION_SECRET=' .env.local 2>/dev/null \
+  || ! grep -q '^GLIMPSE_PASSWORD_HASH=' .env.local 2>/dev/null; then
+  echo "[glimpse] missing GLIMPSE_SESSION_SECRET / GLIMPSE_PASSWORD_HASH" >&2
+  echo "[glimpse] run ./scripts/secure-setup.sh before starting the gateway" >&2
+  sleep 30
+  exit 1
+fi
+
+if ! "$PROJECT_DIR/scripts/setup-tls.sh" --refresh-leaf; then
+  echo "[glimpse] TLS setup failed; cannot start the HTTPS gateway" >&2
+  sleep 30
+  exit 1
+fi
+
 if [ ! -f .next/BUILD_ID ]; then
   echo "[glimpse] no production build found; running npm run build"
   npm run build
 fi
 
-exec node node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3000
+exec node server.mjs

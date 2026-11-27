@@ -9,6 +9,12 @@ next-env.d.ts
 .env
 .claude/settings.local.json
 tsconfig.tsbuildinfo
+*.pem
+*.key
+*.srl
+*.mobileconfig
+networks.json
+.env.local.*
 .impeccable/reference/
 .impeccable/decision-payload.json
 .impeccable/surface-brief-body.md

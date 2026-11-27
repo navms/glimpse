@@ -1,8 +1,9 @@
 import { execFile } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { requireApiAuth } from "@/lib/guards";
 import { removeFromIndex } from "@/lib/index";
-import { statFile } from "@/lib/paths";
+import { isSupported, statFile } from "@/lib/paths";
 import { trashDir } from "@/lib/roots";
 
 export const runtime = "nodejs";
@@ -43,6 +44,9 @@ function finderDelete(file: string): Promise<void> {
 }
 
 export async function POST(request: Request) {
+  const unauthorized = requireApiAuth(request);
+  if (unauthorized) return unauthorized;
+
   let body: { path?: string } | null = null;
   try {
     body = await request.json();
@@ -51,7 +55,15 @@ export async function POST(request: Request) {
   }
 
   const found = await statFile(body?.path || "");
-  if (!found) {
+  if (!found || !isSupported(found.realPath)) {
+    return Response.json({ error: "找不到这个文件" }, { status: 404 });
+  }
+  try {
+    const info = await fs.promises.lstat(found.path);
+    if (info.isSymbolicLink()) {
+      return Response.json({ error: "找不到这个文件" }, { status: 404 });
+    }
+  } catch {
     return Response.json({ error: "找不到这个文件" }, { status: 404 });
   }
 
